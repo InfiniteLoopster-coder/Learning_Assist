@@ -1,0 +1,49 @@
+---
+research_topic_analysis:
+  description: Conduct comprehensive research on {topic} to understand its scope,
+    key concepts, difficulty level, and learning prerequisites. Research current trends,
+    practical applications, and identify the foundational knowledge needed to master
+    this topic.
+  expected_output: 'A detailed analysis report covering: topic overview, key concepts
+    and subtopics, difficulty assessment, prerequisites and foundational knowledge
+    needed, current trends and applications, estimated learning time, and common challenges
+    learners face'
+  agent: topic_research_specialist
+  async_execution: true
+curate_learning_resources:
+  description: Find and evaluate the best learning resources for {topic} across different
+    formats (online courses, tutorials, books, articles, videos, practice exercises).
+    Assess each resource for quality, accessibility, cost, and learning effectiveness.
+    Prioritize resources suitable for a weekly learning schedule.
+  expected_output: A curated list of top learning resources organized by type (courses,
+    books, tutorials, practice materials) with ratings, descriptions, time requirements,
+    cost, and recommendations for different learning preferences and skill levels
+  agent: resource_curator
+  context:
+  - research_topic_analysis
+create_weekly_study_plan:
+  description: Design a personalized weekly study plan for {topic} that incorporates
+    the researched information and curated resources. Create a day-by-day schedule
+    with specific learning objectives, recommended resources, practice exercises,
+    and progress checkpoints.
+  expected_output: 'A comprehensive weekly study plan in markdown format including:
+    daily learning objectives, recommended time allocation, specific resources to
+    use each day, practice exercises and projects, progress checkpoints and assessments,
+    tips for retention and application, and a summary of what will be achieved by
+    the end of the week'
+  agent: study_plan_designer
+  context:
+  - research_topic_analysis
+  - curate_learning_resources
+format_and_finalize_study_plan:
+  description: Transform the weekly study plan for {topic} into a polished, professional
+    document with enhanced formatting, visual elements, and clear structure. Add helpful
+    elements like progress tracking checkboxes, time management tips, and motivational
+    elements to make it more engaging and actionable.
+  expected_output: A beautifully formatted final study plan document in markdown format
+    with enhanced visual elements, clear sections, progress tracking features, and
+    professional presentation that's ready for immediate use and easy to follow throughout
+    the week
+  agent: document_formatter_publisher
+  context:
+  - create_weekly_study_plan
